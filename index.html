@@ -6,6 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Essensplan" />
+  <meta name="theme-color" content="#1f7a5c" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
   <title>4-Wochen-Essensplan</title>
   <style>
     :root {
@@ -33,12 +36,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 86px;
+      padding-bottom: 92px;
       line-height: 1.45;
     }
 
     .app-container {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       padding: 16px 14px 24px;
     }
@@ -53,7 +56,7 @@
     }
 
     .header-inner {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -101,6 +104,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .progress-bar-bg {
@@ -154,6 +158,7 @@
       padding-bottom: 6px;
       margin-bottom: 10px;
       scrollbar-width: none;
+      align-items: center;
     }
     .pill-row::-webkit-scrollbar { display: none; }
 
@@ -161,9 +166,9 @@
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -224,10 +229,10 @@
     .meal-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
+      gap: 6px;
+      font-size: 0.77rem;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       flex-wrap: wrap;
     }
 
@@ -239,6 +244,15 @@
       border-radius: 6px;
     }
 
+    .tag {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+    }
+
     .meal-title {
       font-weight: 600;
       font-size: 0.95rem;
@@ -248,6 +262,23 @@
     .meal-item.done .meal-title {
       text-decoration: line-through;
       color: var(--muted);
+    }
+
+    .meal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
     }
 
     .shop-group-title {
@@ -273,7 +304,7 @@
 
     .shop-item.checked {
       background: #f8fafc;
-      opacity: 0.7;
+      opacity: 0.65;
     }
 
     .shop-item.checked span {
@@ -284,19 +315,29 @@
     .add-item-form {
       display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
-    .add-item-form input {
-      flex: 1;
+    .add-item-form input,
+    .modal input,
+    .modal textarea,
+    .modal select {
+      width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
+      font-family: inherit;
+      background: #fff;
     }
 
-    .add-item-form input:focus {
+    .add-item-form input { flex: 1; }
+
+    .add-item-form input:focus,
+    .modal input:focus,
+    .modal textarea:focus,
+    .modal select:focus {
       border-color: var(--primary);
     }
 
@@ -307,18 +348,24 @@
       border-radius: 10px;
       padding: 10px 14px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
 
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .tip-item {
@@ -341,7 +388,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: flex;
@@ -365,23 +412,16 @@
       border-radius: 10px;
     }
 
-    .tab-btn .icon {
-      font-size: 1.25rem;
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      background: var(--primary-light);
-    }
+    .tab-btn .icon { font-size: 1.25rem; }
+    .tab-btn.active { color: var(--primary); background: var(--primary-light); }
 
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.48);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -394,31 +434,28 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       border-radius: 20px;
       padding: 20px;
-      max-height: 82vh;
+      max-height: 86vh;
       overflow-y: auto;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
     }
 
-    .modal h3 {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-    }
-
-    .modal-close {
-      width: 100%;
-      margin-top: 14px;
-    }
+    .modal h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
 
     .day-header {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
       margin: 14px 0 8px;
       padding-bottom: 4px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .selector-row {
@@ -428,19 +465,47 @@
       margin-bottom: 10px;
     }
 
-    select {
+    select.select-box {
       width: 100%;
       padding: 9px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: #fff;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
+
+  <div class="toast" id="toast">Gespeichert</div>
 
   <header class="app-header">
     <div class="header-inner">
@@ -464,16 +529,24 @@
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="today-progress-bar" style="width: 0%;"></div>
         </div>
-        <div class="selector-row" style="margin-top: 12px; margin-bottom: 0;">
-          <select id="today-week-select" aria-label="Woche wählen"></select>
-          <select id="today-day-select" aria-label="Tag wählen"></select>
+        <div class="selector-row" style="margin-top: 12px;">
+          <select id="today-week-select" class="select-box" aria-label="Woche wählen"></select>
+          <select id="today-day-select" class="select-box" aria-label="Tag wählen"></select>
+        </div>
+        <div class="selector-row" style="margin-bottom: 0;">
+          <select id="day-mode-select" class="select-box" aria-label="Tagesmodus">
+            <option value="normal">Modus: Normaltag (1,0×)</option>
+            <option value="training">Modus: Trainingstag (+20 % Carbs)</option>
+            <option value="pause">Modus: Pausentag (leicht)</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="jump-today-btn">📅 Heute automatisch</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span>Wasser-Tracker</span>
-          <span class="muted" id="water-text">0 / 8 Gläser (0,0 L)</span>
+          <span class="muted" id="water-text">0 / 8 Gläser (0,00 L)</span>
         </div>
         <div class="water-row" id="water-row"></div>
       </div>
@@ -481,7 +554,7 @@
       <div class="card">
         <div class="card-title">
           <span>Heutige Mahlzeiten</span>
-          <span class="muted">Antippen für Rezept</span>
+          <span class="muted" id="today-kcal-sum">ca. 0 kcal</span>
         </div>
         <div id="today-meals"></div>
       </div>
@@ -490,6 +563,20 @@
     <!-- TAB 2: PLAN -->
     <section id="tab-plan" class="section">
       <div class="pill-row" id="plan-week-pills"></div>
+
+      <div class="card" style="padding: 12px 14px;">
+        <div class="pill-row" style="margin-bottom: 0;">
+          <button class="pill active" data-filter="all">Alle</button>
+          <button class="pill" data-filter="veg">Vegetarisch</button>
+          <button class="pill" data-filter="fish">Ohne Fisch</button>
+          <button class="pill" data-filter="fast">Schnell (&le;15 Min.)</button>
+        </div>
+        <div class="btn-grid" style="margin-top: 8px;">
+          <button class="btn btn-secondary btn-sm" id="rotate-weeks-btn">🔄 Wochen rotieren</button>
+          <button class="btn btn-outline btn-sm" id="ai-prompt-btn">✨ KI-Prompt kopieren</button>
+        </div>
+      </div>
+
       <div id="plan-content"></div>
     </section>
 
@@ -503,7 +590,20 @@
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="shop-progress-bar" style="width: 0%;"></div>
         </div>
-        <div class="pill-row" id="shop-week-pills" style="margin-top: 10px; margin-bottom: 0;"></div>
+        <div class="pill-row" id="shop-week-pills" style="margin-top: 10px;"></div>
+        <div class="selector-row" style="margin-bottom: 0;">
+          <select id="portion-select" class="select-box" aria-label="Portionen">
+            <option value="1">Portionen: 1 Person</option>
+            <option value="2">Portionen: 2 Personen</option>
+            <option value="3">Portionen: 3 Personen</option>
+            <option value="4">Portionen: 4 Personen</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="carryover-btn">↪ Vorräte übernehmen</button>
+        </div>
+        <div class="switch-row">
+          <span>Erledigte Artikel ausblenden</span>
+          <input type="checkbox" id="hide-checked-toggle" />
+        </div>
       </div>
 
       <div class="card">
@@ -515,45 +615,45 @@
       </div>
     </section>
 
-    <!-- TAB 4: TIPPS -->
+    <!-- TAB 4: TIPPS & BACKUP -->
     <section id="tab-tipps" class="section">
+      <div class="card">
+        <div class="card-title"><span>Startdatum für Auto-Wochen</span></div>
+        <p class="muted" style="margin-top: 0;">Legt fest, welche Planwoche bei „Heute automatisch“ berechnet wird.</p>
+        <div class="form-group" style="margin-bottom: 0;">
+          <input type="date" id="start-date-input" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Backup &amp; Wiederherstellung (JSON)</span></div>
+        <p class="muted" style="margin-top: 0;">Schützt deine Fortschritte, eigenen Rezepte und Einkaufslisten vor Safari-Cleanups.</p>
+        <div class="btn-grid">
+          <button class="btn btn-sm" id="export-json-btn">⬇ Backup exportieren</button>
+          <button class="btn btn-outline btn-sm" id="import-json-btn">⬆ Backup importieren</button>
+        </div>
+        <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;" />
+      </div>
+
       <div class="card">
         <div class="card-title"><span>Praxis-Tipps für Berufstätige</span></div>
         <div class="tip-item">
           <strong>Moderates Kaloriendefizit</strong>
-          Ca. 300–500 kcal unter dem Gesamtbedarf reichen in Kombination mit Sport völlig aus, schonen die Energie im Alltag und verhindern Heißhunger.
-        </div>
-        <div class="tip-item">
-          <strong>Eiweiß &amp; Ballaststoffe</strong>
-          Jede Hauptmahlzeit enthält eine klare Eiweißquelle (Skyr, Magerquark, Eier, Fisch, Geflügel, Tofu, Hülsenfrüchte) und Gemüse/Vollkorn.
-        </div>
-        <div class="tip-item">
-          <strong>Sporttag-Anpassung</strong>
-          An intensiven Trainingstagen darf die Kohlenhydratportion (Reis, Kartoffeln, Vollkornbrot, Nudeln) etwas größer ausfallen.
-        </div>
-        <div class="tip-item">
-          <strong>2× Batch-Cooking pro Woche</strong>
-          Statt jeden Tag neu zu kochen, bereite 2–3 Basis-Gerichte in doppelter Menge vor und variiere Beilagen oder Gewürze.
+          Ca. 300–500 kcal unter dem Gesamtbedarf reichen in Kombination mit Sport aus und verhindern Heißhunger.
         </div>
         <div class="tip-item">
           <strong>80/20 statt Perfektion</strong>
-          Läuft ein Arbeitstag aus dem Ruder, ist die nächste Mahlzeit einfach wieder ausgewogen – kein Kompensations-Fasten.
+          Läuft ein Arbeitstag aus dem Ruder, ist die nächste Mahlzeit einfach wieder ausgewogen.
+        </div>
+        <div class="tip-item">
+          <strong>iPhone Home-Bildschirm (PWA)</strong>
+          Lege im Repository optional <code>manifest.json</code> und <code>icon-180.png</code> ab, damit iOS Icon &amp; Name sauber erkennt.
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Optionale Snacks (bei echtem Hunger)</span></div>
-        <ul style="margin: 0; padding-left: 18px; font-size: 0.92rem;">
-          <li>1 Stück Obst (Apfel, Birne, Beeren) + Handvoll Nüsse oder kleiner Joghurt</li>
-          <li>Gemüsesticks (Karotte, Gurke, Paprika) mit Hummus oder Kräuterquark</li>
-          <li>1 Becher körniger Frischkäse, gekochtes Ei oder Glas Buttermilch/Ayran</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Speicher &amp; Daten</span></div>
-        <p class="muted" style="margin-top: 0;">Alle abgehakten Mahlzeiten, Wasser-Gläser und Einkaufslisten werden ausschließlich lokal in deinem Browser gespeichert.</p>
-        <button class="btn btn-danger" id="reset-all-btn" style="width: 100%;">Alle Fortschritte zurücksetzen</button>
+        <div class="card-title"><span>Zurücksetzen</span></div>
+        <button class="btn btn-danger" id="reset-all-btn" style="width: 100%;">Alle Fortschritte &amp; Eigen-Rezepte zurücksetzen</button>
       </div>
     </section>
 
@@ -579,51 +679,83 @@
     </button>
   </nav>
 
-  <!-- Recipe Modal -->
+  <!-- Recipe Detail Modal -->
   <div class="modal-backdrop" id="recipe-modal">
     <div class="modal">
       <h3 id="modal-title">Mahlzeit</h3>
       <div class="meal-meta" id="modal-meta"></div>
       <p id="modal-desc" style="margin: 12px 0; font-size: 0.95rem;"></p>
       <div id="modal-tips" class="tip-item" style="margin-top: 10px;"></div>
-      <button class="btn modal-close" id="modal-close-btn">Schließen</button>
+      <div class="btn-grid">
+        <button class="btn btn-outline btn-sm" id="modal-edit-btn">✏️ Rezept bearbeiten</button>
+        <button class="btn btn-sm" id="modal-close-btn">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe Edit Modal -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal">
+      <h3>Rezept bearbeiten</h3>
+      <div class="form-group">
+        <label>Titel</label>
+        <input type="text" id="edit-title" />
+      </div>
+      <div class="selector-row">
+        <div class="form-group">
+          <label>Uhrzeit</label>
+          <input type="text" id="edit-time" />
+        </div>
+        <div class="form-group">
+          <label>Kalorien (z. B. 450 kcal)</label>
+          <input type="text" id="edit-kcal" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Zubereitung</label>
+        <textarea id="edit-recipe" rows="4"></textarea>
+      </div>
+      <div class="btn-grid">
+        <button class="btn btn-secondary btn-sm" id="edit-cancel-btn">Abbrechen</button>
+        <button class="btn btn-sm" id="edit-save-btn">Speichern</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const MEAL_PLAN = {
+    const BASE_PLAN = {
       1: {
         name: "Woche 1: Bodenständig & schnell",
         days: {
           "Montag": [
-            { id: "w1-mo-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr-Bowl mit Haferflocken & Beeren", recipe: "250 g Skyr in eine Schüssel geben, 40 g Haferflocken, eine Handvoll TK-Beeren und 1 TL Chia- oder Leinsamen unterrühren. Mit Zimt abschmecken." },
-            { id: "w1-mo-m", time: "12:30", type: "Mittag", kcal: "ca. 450 kcal", title: "Vollkornwrap mit Hummus & Hähnchen/Tofu", recipe: "1 Vollkornwrap mit 2 EL Hummus bestreichen, mit Babyspinat, Gurke, Paprika und 120 g gebratener Hähnchenbrust (oder Räuchertofu) füllen und einrollen." },
-            { id: "w1-mo-a", time: "18:30", type: "Abend", kcal: "ca. 500 kcal", title: "Pfannengemüse mit Lachs & Reis/Kartoffeln", recipe: "Brokkoli, Karotten und Zucchini in wenig Öl anbraten. Lachsfilet (oder Garnelen) separat garen. Mit einer kleinen Portion Reis oder Kartoffeln servieren." }
+            { id: "w1-mo-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr-Bowl mit Haferflocken & Beeren", recipe: "250 g Skyr, 40 g Haferflocken, TK-Beeren und 1 TL Chia- oder Leinsamen verrühren." },
+            { id: "w1-mo-m", time: "12:30", type: "Mittag", kcal: 450, veg: false, fish: true, fast: true, title: "Vollkornwrap mit Hummus & Hähnchen/Tofu", recipe: "Vollkornwrap mit Hummus, Spinat, Gurke, Paprika und Hähnchen oder Räuchertofu füllen." },
+            { id: "w1-mo-a", time: "18:30", type: "Abend", kcal: 500, veg: false, fish: false, fast: false, title: "Pfannengemüse mit Lachs & Reis/Kartoffeln", recipe: "Brokkoli, Karotten, Zucchini anbraten; Lachs oder Garnelen garen und mit Reis/Kartoffeln servieren." }
           ],
           "Dienstag": [
-            { id: "w1-di-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Eier auf Vollkornbrot mit Tomate", recipe: "2–3 Eier als Rührei oder gekocht zubereiten und auf 1–2 Scheiben Vollkornbrot mit Kresse und Tomatenscheiben genießen." },
-            { id: "w1-di-m", time: "12:30", type: "Mittag", kcal: "ca. 450 kcal", title: "Reste vom Abendessen (Meal-Prep)", recipe: "Vorgekochtes Pfannengemüse mit Lachs/Garnelen und kleiner Sättigungsbeilage kurz aufwärmen." },
-            { id: "w1-di-a", time: "18:30", type: "Abend", kcal: "ca. 420 kcal", title: "Bunter Linsensalat mit Feta light", recipe: "Gekochte Linsen mit gewürfelter Gurke, Tomate, Feta light (oder Kichererbsen) und einem Kräuter-Zitronen-Dressing mischen." }
+            { id: "w1-di-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Eier auf Vollkornbrot mit Tomate", recipe: "2–3 Eier auf 1–2 Scheiben Vollkornbrot mit Kresse und Tomaten." },
+            { id: "w1-di-m", time: "12:30", type: "Mittag", kcal: 450, veg: false, fish: false, fast: true, title: "Reste vom Abendessen (Meal-Prep)", recipe: "Vorgekochtes Pfannengemüse mit Lachs/Garnelen und Sättigungsbeilage aufwärmen." },
+            { id: "w1-di-a", time: "18:30", type: "Abend", kcal: 420, veg: true, fish: true, fast: true, title: "Bunter Linsensalat mit Feta light", recipe: "Gekochte Linsen, Gurke, Tomate, Feta light und Zitronen-Kräuter-Dressing mischen." }
           ],
           "Mittwoch": [
-            { id: "w1-mi-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr-Bowl mit Haferflocken & Beeren", recipe: "250 g Skyr, 40 g Haferflocken, TK-Beeren und 1 TL Leinsamen vermischen." },
-            { id: "w1-mi-m", time: "12:30", type: "Mittag", kcal: "ca. 400 kcal", title: "Vollkornbrot mit körnigem Frischkäse", recipe: "2 Scheiben Vollkornbrot mit körnigem Frischkäse und Putenbrust oder Radieschen belegen. Dazu eine Rohkost-Box." },
-            { id: "w1-mi-a", time: "18:30", type: "Abend", kcal: "ca. 490 kcal", title: "Tomaten-Gemüse-Pfanne mit weißen Bohnen", recipe: "Gemüse nach Wahl anbraten, passierte Tomaten und abgespülte weiße Bohnen zugeben, würzen und mit einer kleinen Portion Vollkornpasta servieren." }
+            { id: "w1-mi-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr-Bowl mit Haferflocken & Beeren", recipe: "250 g Skyr, 40 g Haferflocken, TK-Beeren und Leinsamen." },
+            { id: "w1-mi-m", time: "12:30", type: "Mittag", kcal: 400, veg: false, fish: true, fast: true, title: "Vollkornbrot mit körnigem Frischkäse", recipe: "Vollkornbrot mit körnigem Frischkäse, Putenbrust/Radieschen und Rohkost." },
+            { id: "w1-mi-a", time: "18:30", type: "Abend", kcal: 490, veg: true, fish: true, fast: false, title: "Tomaten-Gemüse-Pfanne mit weißen Bohnen", recipe: "Gemüse, passierte Tomaten und weiße Bohnen mit Vollkornpasta servieren." }
           ],
           "Donnerstag": [
-            { id: "w1-do-f", time: "07:30", type: "Frühstück", kcal: "ca. 400 kcal", title: "Overnight Oats mit Apfel & Zimt", recipe: "Am Vorabend 40 g Haferflocken, Milch/Sojadrink, 100 g Magerquark, Zimt und Apfelstücke mischen und über Nacht kühl stellen." },
-            { id: "w1-do-m", time: "12:30", type: "Mittag", kcal: "ca. 420 kcal", title: "Linsensalat-Variante mit Thunfisch/Tofu", recipe: "Restlichen Linsensalat mit einer Dose Thunfisch (im eigenen Saft) oder gewürfeltem Tofu aufpeppen." },
-            { id: "w1-do-a", time: "18:30", type: "Abend", kcal: "ca. 480 kcal", title: "Gefüllte Paprika/Zucchini", recipe: "Paprika oder Zucchini halbieren, mit magerem Hackfleisch (oder Sojagranulat) und etwas Reis/Couscous füllen und im Ofen garen." }
+            { id: "w1-do-f", time: "07:30", type: "Frühstück", kcal: 400, veg: true, fish: true, fast: true, title: "Overnight Oats mit Apfel & Zimt", recipe: "Haferflocken, Milch/Sojadrink, Magerquark, Zimt und Apfelstücke über Nacht ziehen lassen." },
+            { id: "w1-do-m", time: "12:30", type: "Mittag", kcal: 420, veg: false, fish: false, fast: true, title: "Linsensalat-Variante mit Thunfisch/Tofu", recipe: "Linsensalat mit Thunfisch (im eigenen Saft) oder Tofu ergänzen." },
+            { id: "w1-do-a", time: "18:30", type: "Abend", kcal: 480, veg: false, fish: true, fast: false, title: "Gefüllte Paprika/Zucchini", recipe: "Mit magerem Hackfleisch oder Sojagranulat und etwas Reis/Couscous im Ofen garen." }
           ],
           "Freitag": [
-            { id: "w1-fr-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Eier auf Vollkornbrot mit Gemüse", recipe: "2–3 Eier nach Wahl auf Vollkornbrot mit frischem Gemüse." },
-            { id: "w1-fr-m", time: "12:30", type: "Mittag", kcal: "ca. 440 kcal", title: "Edamame-Avocado-Salatbowl", recipe: "Salatmix mit TK-Edamame, Gurke, Karotte, ein paar Avocado-Scheiben und Sesam-Soja-Dressing anrichten." },
-            { id: "w1-fr-a", time: "18:30", type: "Abend", kcal: "ca. 470 kcal", title: "Vollkorn-Tortilla Mini-Pizzen", recipe: "Vollkorn-Tortillas mit passierten Tomaten, Oregano, viel Gemüse und Mozzarella light belegen und ca. 10 Min. bei 200 °C backen." }
+            { id: "w1-fr-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Eier auf Vollkornbrot mit Gemüse", recipe: "2–3 Eier nach Wahl auf Vollkornbrot." },
+            { id: "w1-fr-m", time: "12:30", type: "Mittag", kcal: 440, veg: true, fish: true, fast: true, title: "Edamame-Avocado-Salatbowl", recipe: "Salatmix, Edamame, Gurke, Karotte, Avocado und Sesam-Soja-Dressing." },
+            { id: "w1-fr-a", time: "18:30", type: "Abend", kcal: 470, veg: true, fish: true, fast: true, title: "Vollkorn-Tortilla Mini-Pizzen", recipe: "Mit passierten Tomaten, Gemüse und Mozzarella light ca. 10 Min. backen." }
           ],
           "Wochenende": [
-            { id: "w1-we-f", time: "09:00", type: "Frühstück", kcal: "ca. 420 kcal", title: "Herzhaftes Frühstück oder Quark-Pfannkuchen", recipe: "Entspannt starten: z. B. Quark-Pfannkuchen mit Beeren oder Rührei mit Vollkornbrot." },
-            { id: "w1-we-m", time: "13:00", type: "Mittag", kcal: "flexibel", title: "Freie Genuss-Mahlzeit", recipe: "Einmal frei planen (Restaurant, Familie, Grillen) – Fokus auf Eiweiß + Gemüse und achtsames Sattwerden." },
-            { id: "w1-we-a", time: "18:30", type: "Abend", kcal: "ca. 420 kcal", title: "Leichtes Abendessen & Meal-Prep", recipe: "Z. B. bunter Salat mit Eiweißquelle und kurz die Basis für Woche 2 vorbereiten." }
+            { id: "w1-we-f", time: "09:00", type: "Frühstück", kcal: 420, veg: true, fish: true, fast: false, title: "Herzhaftes Frühstück oder Quark-Pfannkuchen", recipe: "Entspannt starten mit Beeren oder Eiern." },
+            { id: "w1-we-m", time: "13:00", type: "Mittag", kcal: 550, veg: true, fish: true, fast: false, title: "Freie Genuss-Mahlzeit", recipe: "Fokus auf Eiweiß + Gemüse und achtsames Sattwerden." },
+            { id: "w1-we-a", time: "18:30", type: "Abend", kcal: 420, veg: true, fish: true, fast: true, title: "Leichtes Abendessen & Meal-Prep", recipe: "Salat mit Eiweißquelle und Basis für die nächste Woche vorbereiten." }
           ]
         }
       },
@@ -631,34 +763,34 @@
         name: "Woche 2: Mediterran & leicht",
         days: {
           "Montag": [
-            { id: "w2-mo-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr-Bowl mit Beeren & Samen", recipe: "Schnelle Basis aus Skyr, Haferflocken und Obst." },
-            { id: "w2-mo-m", time: "12:30", type: "Mittag", kcal: "ca. 430 kcal", title: "Vollkornbrot mit Quark & Rohkost", recipe: "Kräuterquark als Aufstrich, dazu Gurke, Paprika und Tomate." },
-            { id: "w2-mo-a", time: "18:30", type: "Abend", kcal: "ca. 480 kcal", title: "Ofenkartoffeln mit Kräuterquark & Tzatziki", recipe: "Kartoffeln in Spalten im Ofen backen, mit gewürztem Magerquark, Tzatziki (aus Joghurt/Quark) und Gurkensalat servieren." }
+            { id: "w2-mo-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr-Bowl mit Beeren & Samen", recipe: "Skyr, Haferflocken und Obst." },
+            { id: "w2-mo-m", time: "12:30", type: "Mittag", kcal: 430, veg: true, fish: true, fast: true, title: "Vollkornbrot mit Quark & Rohkost", recipe: "Kräuterquark, Gurke, Paprika und Tomate." },
+            { id: "w2-mo-a", time: "18:30", type: "Abend", kcal: 480, veg: true, fish: true, fast: false, title: "Ofenkartoffeln mit Kräuterquark & Tzatziki", recipe: "Kartoffelspalten im Ofen backen, mit Quark/Tzatziki und Gurkensalat servieren." }
           ],
           "Dienstag": [
-            { id: "w2-di-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Rührei mit Tomate & Vollkornbrot", recipe: "2–3 Eier in wenig Öl rühren und mit frischen Tomaten genießen." },
-            { id: "w2-di-m", time: "12:30", type: "Mittag", kcal: "ca. 450 kcal", title: "Couscous-Gemüse-Bowl (vorkochbar)", recipe: "Vollkorn-Couscous oder Bulgur mit gebratenem Gemüse, Kichererbsen und Minze/Petersilie mischen." },
-            { id: "w2-di-a", time: "18:30", type: "Abend", kcal: "ca. 460 kcal", title: "Bulgur mit Kichererbsen & Kräutern", recipe: "Zweite Portion der mediterranen Couscous-/Bulgur-Pfanne genießen." }
+            { id: "w2-di-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Rührei mit Tomate & Vollkornbrot", recipe: "2–3 Eier mit frischen Tomaten." },
+            { id: "w2-di-m", time: "12:30", type: "Mittag", kcal: 450, veg: true, fish: true, fast: true, title: "Couscous-Gemüse-Bowl", recipe: "Vollkorn-Couscous oder Bulgur mit Gemüse, Kichererbsen und Kräutern." },
+            { id: "w2-di-a", time: "18:30", type: "Abend", kcal: 460, veg: true, fish: true, fast: true, title: "Bulgur mit Kichererbsen & Kräutern", recipe: "Zweite Portion der mediterranen Pfanne." }
           ],
           "Mittwoch": [
-            { id: "w2-mi-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Overnight Oats mediterran/Zimt", recipe: "Haferflocken mit Joghurt/Quark, Milch und Obst über Nacht ziehen lassen." },
-            { id: "w2-mi-m", time: "12:30", type: "Mittag", kcal: "ca. 420 kcal", title: "Kichererbsen-Salat im Glas", recipe: "Kichererbsen, Gurke, Tomate, Kräuter und Zitronen-Olivenöl-Dressing schichten." },
-            { id: "w2-mi-a", time: "18:30", type: "Abend", kcal: "ca. 430 kcal", title: "Omelett mit Pilzen & Spinat", recipe: "Champignons, Zwiebeln und Spinat anbraten, 2–3 verquirlte Eier darüber stocken lassen. Dazu 1 Scheibe Vollkornbrot." }
+            { id: "w2-mi-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Overnight Oats mit Zimt", recipe: "Haferflocken, Quark/Joghurt und Obst." },
+            { id: "w2-mi-m", time: "12:30", type: "Mittag", kcal: 420, veg: true, fish: true, fast: true, title: "Kichererbsen-Salat im Glas", recipe: "Kichererbsen, Gurke, Tomate, Kräuter und Zitronen-Öl-Dressing." },
+            { id: "w2-mi-a", time: "18:30", type: "Abend", kcal: 430, veg: true, fish: true, fast: true, title: "Omelett mit Pilzen & Spinat", recipe: "Champignons, Zwiebeln, Spinat und 2–3 Eier + 1 Scheibe Vollkornbrot." }
           ],
           "Donnerstag": [
-            { id: "w2-do-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr mit Obst & Nüssen", recipe: "250 g Skyr mit Beeren oder Apfel und kleiner Handvoll Nüssen." },
-            { id: "w2-do-m", time: "12:30", type: "Mittag", kcal: "ca. 430 kcal", title: "Vollkornwrap mit Frischkäse & Salat", recipe: "Wrap mit Kräuterfrischkäse, Gurke, Paprika und Eiweißquelle nach Wahl." },
-            { id: "w2-do-a", time: "18:30", type: "Abend", kcal: "ca. 490 kcal", title: "Fischfilet auf Ratatouille-Gemüse", recipe: "Zucchini, Aubergine, Paprika und stückige Tomaten zu Ratatouille einkochen. Kabeljau/Seelachs darauf garen, mit kleinen Kartoffeln servieren." }
+            { id: "w2-do-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr mit Obst & Nüssen", recipe: "Skyr, Beeren/Apfel und eine kleine Handvoll Nüsse." },
+            { id: "w2-do-m", time: "12:30", type: "Mittag", kcal: 430, veg: true, fish: true, fast: true, title: "Vollkornwrap mit Frischkäse & Salat", recipe: "Wrap mit Frischkäse, Gurke, Paprika." },
+            { id: "w2-do-a", time: "18:30", type: "Abend", kcal: 490, veg: false, fish: false, fast: false, title: "Fischfilet auf Ratatouille-Gemüse", recipe: "Kabeljau/Seelachs auf Ratatouille mit kleinen Kartoffeln." }
           ],
           "Freitag": [
-            { id: "w2-fr-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Eier & Vollkornbrot", recipe: "Schnelles Eiweiß-Frühstück für einen guten Start in den Freitag." },
-            { id: "w2-fr-m", time: "12:30", type: "Mittag", kcal: "ca. 440 kcal", title: "Reste Ratatouille mit Brot", recipe: "Aufgewärmtes Ratatouille mit 1–2 Scheiben Vollkornbrot und etwas Quark." },
-            { id: "w2-fr-a", time: "18:30", type: "Abend", kcal: "ca. 480 kcal", title: "Hähnchen-/Tofu-Spieße mit Salat", recipe: "Hähnchenbrust oder Tofu mit Paprika und Zwiebeln braten, mit großem grünen Salat und Vollkornbrot essen." }
+            { id: "w2-fr-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Eier & Vollkornbrot", recipe: "Schnelles Eiweiß-Frühstück." },
+            { id: "w2-fr-m", time: "12:30", type: "Mittag", kcal: 440, veg: true, fish: true, fast: true, title: "Reste Ratatouille mit Brot", recipe: "Aufgewärmtes Ratatouille mit Vollkornbrot." },
+            { id: "w2-fr-a", time: "18:30", type: "Abend", kcal: 480, veg: false, fish: true, fast: false, title: "Hähnchen-/Tofu-Spieße mit Salat", recipe: "Spieße mit Paprika & Zwiebeln, großer Salat und Brot." }
           ],
           "Wochenende": [
-            { id: "w2-we-f", time: "09:00", type: "Frühstück", kcal: "ca. 420 kcal", title: "Obst, Joghurt & Eier", recipe: "Entspanntes Wochenend-Frühstück mit Fokus auf Eiweiß und Frische." },
-            { id: "w2-we-m", time: "13:00", type: "Mittag", kcal: "flexibel", title: "Freie Mahlzeit", recipe: "Genießen nach Lust und Laune – ohne schlechtes Gewissen." },
-            { id: "w2-we-a", time: "18:30", type: "Abend", kcal: "ca. 420 kcal", title: "Meal-Prep für Woche 3", recipe: "Leichtes Abendessen und Reis/Gemüse für die asiatische Woche vorbereiten." }
+            { id: "w2-we-f", time: "09:00", type: "Frühstück", kcal: 420, veg: true, fish: true, fast: true, title: "Obst, Joghurt & Eier", recipe: "Entspanntes Wochenend-Frühstück." },
+            { id: "w2-we-m", time: "13:00", type: "Mittag", kcal: 550, veg: true, fish: true, fast: false, title: "Freie Mahlzeit", recipe: "Genießen nach Lust und Laune." },
+            { id: "w2-we-a", time: "18:30", type: "Abend", kcal: 420, veg: true, fish: true, fast: true, title: "Meal-Prep für Woche 3", recipe: "Reis und Gemüse vorbereiten." }
           ]
         }
       },
@@ -666,34 +798,34 @@
         name: "Woche 3: Asiatisch inspiriert & würzig",
         days: {
           "Montag": [
-            { id: "w3-mo-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr mit Beeren & Hafer", recipe: "Schnell zubereitet, lange satt." },
-            { id: "w3-mo-m", time: "12:30", type: "Mittag", kcal: "ca. 440 kcal", title: "Vollkornbrot & Rohkost-Box", recipe: "Mit Hüttenkäse oder Aufschnitt und frischem Gemüse." },
-            { id: "w3-mo-a", time: "18:30", type: "Abend", kcal: "ca. 500 kcal", title: "Wok-Pfanne mit Pak Choi & Tofu/Pute", recipe: "Pak Choi, Brokkoli, Pilze mit Ingwer, Knoblauch und Tofu/Putenstreifen anbraten, mit Sojasauce ablöschen. Dazu Basmati-/Naturreis." }
+            { id: "w3-mo-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr mit Beeren & Hafer", recipe: "Schnell zubereitet, lange satt." },
+            { id: "w3-mo-m", time: "12:30", type: "Mittag", kcal: 440, veg: true, fish: true, fast: true, title: "Vollkornbrot & Rohkost-Box", recipe: "Mit Hüttenkäse und frischem Gemüse." },
+            { id: "w3-mo-a", time: "18:30", type: "Abend", kcal: 500, veg: false, fish: true, fast: false, title: "Wok-Pfanne mit Pak Choi & Tofu/Pute", recipe: "Pak Choi, Brokkoli, Pilze, Ingwer, Knoblauch, Sojasauce + Reis." }
           ],
           "Dienstag": [
-            { id: "w3-di-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Eier auf Vollkornbrot", recipe: "Klassisch und proteinreich." },
-            { id: "w3-di-m", time: "12:30", type: "Mittag", kcal: "ca. 480 kcal", title: "Reste Wok-Pfanne mit Spiegelei", recipe: "Die vorgekochte Wok-Pfanne vom Montag aufwärmen und optional mit einem Spiegelei toppen." },
-            { id: "w3-di-a", time: "18:30", type: "Abend", kcal: "ca. 430 kcal", title: "Leichte Gemüse-Suppe/Pfanne", recipe: "Restliches Gemüse mit etwas Sojasauce und Ingwer kurz anbraten." }
+            { id: "w3-di-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Eier auf Vollkornbrot", recipe: "Klassisch und proteinreich." },
+            { id: "w3-di-m", time: "12:30", type: "Mittag", kcal: 480, veg: true, fish: true, fast: true, title: "Reste Wok-Pfanne mit Spiegelei", recipe: "Wok-Pfanne aufwärmen und optional mit Spiegelei toppen." },
+            { id: "w3-di-a", time: "18:30", type: "Abend", kcal: 430, veg: true, fish: true, fast: true, title: "Leichte Gemüse-Pfanne", recipe: "Gemüse mit Ingwer und Sojasauce anbraten." }
           ],
           "Mittwoch": [
-            { id: "w3-mi-f", time: "07:30", type: "Frühstück", kcal: "ca. 400 kcal", title: "Skyr-Bowl mit Mango & Kokos", recipe: "Skyr oder Quark mit frischer Mango (oder Beeren), Haferflocken und sparsam gerösteten Kokosraspeln." },
-            { id: "w3-mi-m", time: "12:30", type: "Mittag", kcal: "ca. 420 kcal", title: "Edamame & Vollkorn-Snackbox", recipe: "TK-Edamame aufgetaut/gegarrt mit Karottensticks und etwas Sesam." },
-            { id: "w3-mi-a", time: "18:30", type: "Abend", kcal: "ca. 490 kcal", title: "Wok-Reste oder schnelle Reis-Bowl", recipe: "Mit Frühlingszwiebeln, Limette und Eiweißquelle nach Wahl." }
+            { id: "w3-mi-f", time: "07:30", type: "Frühstück", kcal: 400, veg: true, fish: true, fast: true, title: "Skyr-Bowl mit Mango & Kokos", recipe: "Skyr, Mango/Beeren, Haferflocken und wenig Kokosraspeln." },
+            { id: "w3-mi-m", time: "12:30", type: "Mittag", kcal: 420, veg: true, fish: true, fast: true, title: "Edamame & Vollkorn-Snackbox", recipe: "Edamame mit Karottensticks und Sesam." },
+            { id: "w3-mi-a", time: "18:30", type: "Abend", kcal: 490, veg: true, fish: true, fast: true, title: "Schnelle Reis-Bowl", recipe: "Mit Frühlingszwiebeln, Limette und Eiweißquelle." }
           ],
           "Donnerstag": [
-            { id: "w3-do-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Overnight Oats mit Zimt", recipe: "Schnell aus dem Kühlschrank." },
-            { id: "w3-do-m", time: "12:30", type: "Mittag", kcal: "ca. 430 kcal", title: "Salat mit Hähnchen/Tofu & Limette", recipe: "Knackiges Gemüse mit Sesam-Limetten-Dressing." },
-            { id: "w3-do-a", time: "18:30", type: "Abend", kcal: "ca. 490 kcal", title: "Gemüse-Nudel-Pfanne mit Garnelen", recipe: "Glasnudeln, Mie- oder Vollkornnudeln mit Karotten, Zuckerschoten und Garnelen oder Edamame in der Pfanne schwenken." }
+            { id: "w3-do-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Overnight Oats mit Zimt", recipe: "Schnell aus dem Kühlschrank." },
+            { id: "w3-do-m", time: "12:30", type: "Mittag", kcal: 430, veg: true, fish: true, fast: true, title: "Salat mit Tofu & Limette", recipe: "Knackiges Gemüse mit Sesam-Limetten-Dressing." },
+            { id: "w3-do-a", time: "18:30", type: "Abend", kcal: 490, veg: false, fish: false, fast: false, title: "Gemüse-Nudel-Pfanne mit Garnelen", recipe: "Nudeln, Karotten, Zuckerschoten und Garnelen/Edamame." }
           ],
           "Freitag": [
-            { id: "w3-fr-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr-Bowl mit Obst", recipe: "Unkompliziert in den Freitag starten." },
-            { id: "w3-fr-m", time: "12:30", type: "Mittag", kcal: "ca. 440 kcal", title: "Reste Nudel-Pfanne", recipe: "Schmeckt auch kalt oder kurz aufgewärmt sehr gut." },
-            { id: "w3-fr-a", time: "18:30", type: "Abend", kcal: "ca. 460 kcal", title: "Kraut-Karotten-Salat mit Räuchertofu/Fisch", recipe: "Weiß-/Spitzkohl und Karotten fein hobeln, mit Sesam-Limetten-Dressing mischen und mit Eiweißquelle + wenig Reis servieren." }
+            { id: "w3-fr-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr-Bowl mit Obst", recipe: "Unkompliziert in den Freitag." },
+            { id: "w3-fr-m", time: "12:30", type: "Mittag", kcal: 440, veg: true, fish: true, fast: true, title: "Reste Nudel-Pfanne", recipe: "Warm oder kalt genießen." },
+            { id: "w3-fr-a", time: "18:30", type: "Abend", kcal: 460, veg: false, fish: true, fast: true, title: "Kraut-Karotten-Salat mit Räuchertofu", recipe: "Kohl und Karotten mit Limetten-Dressing + wenig Reis." }
           ],
           "Wochenende": [
-            { id: "w3-we-f", time: "09:00", type: "Frühstück", kcal: "ca. 420 kcal", title: "Entspanntes Frühstück", recipe: "Nach Wahl mit Obst, Joghurt oder Eiern." },
-            { id: "w3-we-m", time: "13:00", type: "Mittag", kcal: "flexibel", title: "Freies Wochenendgericht", recipe: "Mit viel Gemüse und guter Eiweißquelle genießen." },
-            { id: "w3-we-a", time: "18:30", type: "Abend", kcal: "ca. 420 kcal", title: "Kürbis-/Linsensuppe vorkochen", recipe: "Schon mal die wärmende Basis für Woche 4 ansetzen." }
+            { id: "w3-we-f", time: "09:00", type: "Frühstück", kcal: 420, veg: true, fish: true, fast: true, title: "Entspanntes Frühstück", recipe: "Nach Wahl." },
+            { id: "w3-we-m", time: "13:00", type: "Mittag", kcal: 550, veg: true, fish: true, fast: false, title: "Freies Wochenendgericht", recipe: "Mit viel Gemüse und Eiweiß." },
+            { id: "w3-we-a", time: "18:30", type: "Abend", kcal: 420, veg: true, fish: true, fast: false, title: "Kürbis-/Linsensuppe vorkochen", recipe: "Basis für Woche 4 ansetzen." }
           ]
         }
       },
@@ -701,100 +833,91 @@
         name: "Woche 4: Herzhaft & unkompliziert",
         days: {
           "Montag": [
-            { id: "w4-mo-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr-Bowl mit Haferflocken", recipe: "Schnell, eiweißreich und alltagstauglich." },
-            { id: "w4-mo-m", time: "12:30", type: "Mittag", kcal: "ca. 420 kcal", title: "Vollkornbrot & Rohkost", recipe: "Mit Hüttenkäse und Gemüse." },
-            { id: "w4-mo-a", time: "18:30", type: "Abend", kcal: "ca. 470 kcal", title: "Kürbis- oder Gemüse-Linsen-Suppe", recipe: "Hokkaido-Kürbis (oder Suppengemüse) mit roten Linsen und Brühe weich kochen, pürieren und mit einem Klecks Naturjoghurt & 1 Scheibe Vollkornbrot servieren." }
+            { id: "w4-mo-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr-Bowl mit Haferflocken", recipe: "Schnell und eiweißreich." },
+            { id: "w4-mo-m", time: "12:30", type: "Mittag", kcal: 420, veg: true, fish: true, fast: true, title: "Vollkornbrot & Rohkost", recipe: "Mit Hüttenkäse und Gemüse." },
+            { id: "w4-mo-a", time: "18:30", type: "Abend", kcal: 470, veg: true, fish: true, fast: false, title: "Kürbis- oder Gemüse-Linsen-Suppe", recipe: "Kürbis/Gemüse mit Linsen kochen, pürieren, mit Joghurt & Brot." }
           ],
           "Dienstag": [
-            { id: "w4-di-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Eier & Vollkornbrot", recipe: "2–3 Eier nach Wahl auf Vollkornbrot." },
-            { id: "w4-di-m", time: "12:30", type: "Mittag", kcal: "ca. 450 kcal", title: "Suppe vom Vortag (extra Protein)", recipe: "Mit Kichererbsen, gebratenem Tofu oder Hähnchenstreifen ergänzen." },
-            { id: "w4-di-a", time: "18:30", type: "Abend", kcal: "ca. 420 kcal", title: "Bunter Abend-Salat", recipe: "Gemischter Salat mit gekochtem Ei oder Hüttenkäse." }
+            { id: "w4-di-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Eier & Vollkornbrot", recipe: "2–3 Eier auf Vollkornbrot." },
+            { id: "w4-di-m", time: "12:30", type: "Mittag", kcal: 450, veg: true, fish: true, fast: true, title: "Suppe vom Vortag (extra Protein)", recipe: "Mit Kichererbsen oder Tofu ergänzen." },
+            { id: "w4-di-a", time: "18:30", type: "Abend", kcal: 420, veg: true, fish: true, fast: true, title: "Bunter Abend-Salat", recipe: "Gemischter Salat mit Ei oder Hüttenkäse." }
           ],
           "Mittwoch": [
-            { id: "w4-mi-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Overnight Oats", recipe: "Haferflocken, Milch/Sojadrink, Quark und Obst." },
-            { id: "w4-mi-m", time: "12:30", type: "Mittag", kcal: "ca. 440 kcal", title: "Vollkorn-Wrap mit Hüttenkäse & Ei", recipe: "Wraps oder Brote mit Hüttenkäse, Rucola, Tomaten und gekochten Eiern füllen." },
-            { id: "w4-mi-a", time: "18:30", type: "Abend", kcal: "ca. 430 kcal", title: "Suppe oder Gemüsereste", recipe: "Schnelle warme Mahlzeit aus dem Vorrat." }
+            { id: "w4-mi-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Overnight Oats", recipe: "Haferflocken, Milch, Quark und Obst." },
+            { id: "w4-mi-m", time: "12:30", type: "Mittag", kcal: 440, veg: true, fish: true, fast: true, title: "Vollkorn-Wrap mit Hüttenkäse & Ei", recipe: "Mit Rucola und Tomaten füllen." },
+            { id: "w4-mi-a", time: "18:30", type: "Abend", kcal: 430, veg: true, fish: true, fast: true, title: "Suppe oder Gemüsereste", recipe: "Schnelle warme Mahlzeit." }
           ],
           "Donnerstag": [
-            { id: "w4-do-f", time: "07:30", type: "Frühstück", kcal: "ca. 380 kcal", title: "Skyr mit Beeren & Zimt", recipe: "Einfach & proteinreich." },
-            { id: "w4-do-m", time: "12:30", type: "Mittag", kcal: "ca. 430 kcal", title: "Herzhafte Brotzeit-Box", recipe: "Vollkornbrot, Frischkäse, Gurke, Paprika, Tomaten." },
-            { id: "w4-do-a", time: "18:30", type: "Abend", kcal: "ca. 500 kcal", title: "Chili sin/con Carne", recipe: "Mageres Hackfleisch oder Sojagranulat mit Zwiebeln anbraten, Kidneybohnen, Mais und stückige Tomaten zugeben, kräftig würzen. Mit Klecks Joghurt servieren." }
+            { id: "w4-do-f", time: "07:30", type: "Frühstück", kcal: 380, veg: true, fish: true, fast: true, title: "Skyr mit Beeren & Zimt", recipe: "Einfach & proteinreich." },
+            { id: "w4-do-m", time: "12:30", type: "Mittag", kcal: 430, veg: true, fish: true, fast: true, title: "Herzhafte Brotzeit-Box", recipe: "Vollkornbrot, Frischkäse, Gurke, Paprika." },
+            { id: "w4-do-a", time: "18:30", type: "Abend", kcal: 500, veg: false, fish: true, fast: false, title: "Chili sin/con Carne", recipe: "Hack/Sojagranulat, Bohnen, Mais, Tomaten mit Joghurt." }
           ],
           "Freitag": [
-            { id: "w4-fr-f", time: "07:30", type: "Frühstück", kcal: "ca. 390 kcal", title: "Eier & Vollkornbrot", recipe: "Solider Start ins Wochenende." },
-            { id: "w4-fr-m", time: "12:30", type: "Mittag", kcal: "ca. 450 kcal", title: "Reste Chili", recipe: "Durchgezogenes Chili schmeckt am nächsten Tag noch besser." },
-            { id: "w4-fr-a", time: "18:30", type: "Abend", kcal: "ca. 460 kcal", title: "Großer Thunfisch-Bohnen-Salat", recipe: "Gemischter Salat mit Thunfisch (im eigenen Saft), Bohnen, Zwiebeln, wenigen Oliven und Essig-Öl-Dressing + Vollkornbrot." }
+            { id: "w4-fr-f", time: "07:30", type: "Frühstück", kcal: 390, veg: true, fish: true, fast: true, title: "Eier & Vollkornbrot", recipe: "Start ins Wochenende." },
+            { id: "w4-fr-m", time: "12:30", type: "Mittag", kcal: 450, veg: false, fish: true, fast: true, title: "Reste Chili", recipe: "Kurz aufwärmen." },
+            { id: "w4-fr-a", time: "18:30", type: "Abend", kcal: 460, veg: false, fish: false, fast: true, title: "Großer Thunfisch-Bohnen-Salat", recipe: "Salat, Thunfisch, Bohnen, Zwiebeln, Oliven + Brot." }
           ],
           "Wochenende": [
-            { id: "w4-we-f", time: "09:00", type: "Frühstück", kcal: "ca. 420 kcal", title: "Wochenend-Frühstück", recipe: "Nach Lust und Laune." },
-            { id: "w4-we-m", time: "13:00", type: "Mittag", kcal: "flexibel", title: "Freier Genussmoment", recipe: "Lieblingsgericht aus dem Monat oder Restaurantbesuch." },
-            { id: "w4-we-a", time: "18:30", type: "Abend", kcal: "ca. 420 kcal", title: "Neustart planen", recipe: "Lieblingswoche aussuchen und von vorn starten!" }
+            { id: "w4-we-f", time: "09:00", type: "Frühstück", kcal: 420, veg: true, fish: true, fast: true, title: "Wochenend-Frühstück", recipe: "Nach Lust und Laune." },
+            { id: "w4-we-m", time: "13:00", type: "Mittag", kcal: 550, veg: true, fish: true, fast: false, title: "Freier Genussmoment", recipe: "Lieblingsgericht des Monats." },
+            { id: "w4-we-a", time: "18:30", type: "Abend", kcal: 420, veg: true, fish: true, fast: true, title: "Neustart planen", recipe: "Lieblingswoche wählen und neu starten." }
           ]
         }
       }
     };
 
     const SHOPPING_LISTS = {
-      "Basis": {
-        label: "Basis-Vorrat",
-        groups: {
-          "Trockenwaren": ["Haferflocken", "Chiasamen oder Leinsamen", "Vollkornpasta", "Basmati-/Naturreis", "Vollkorn-Couscous oder Bulgur", "Linsen (rot oder braun)"],
-          "Öl, Würze & Saucen": ["Olivenöl", "Raps- oder Sesamöl", "Sojasauce (salzarm)", "Essig (Balsamico/Apfelessig)", "Zitronensaft", "Salz, Pfeffer, Zimt, Curry, Paprika, Chili", "Getrocknete Kräuter (Oregano/Italienisch)"],
-          "Sonstiges": ["Gemüsebrühe (Pulver/Glas)", "Ungesüßter Tee", "Proteinpulver (optional)"]
-        }
-      },
-      "1": {
-        label: "Woche 1",
-        groups: {
-          "Obst & Gemüse": ["2 Äpfel", "1 Packung TK-Beeren (ca. 500 g)", "1 Brokkoli", "2 Zucchini", "4–5 Karotten", "3–4 Paprika", "1–2 Salatgurken", "1 Packung Kirschtomaten", "1 Beutel Babyspinat", "1 Beutel Salatmix", "1 Bund Kresse oder Radieschen", "1 Avocado", "1 Zitrone"],
-          "Kühlregal & Milchprodukte": ["2–3 Becher Skyr (à 500 g)", "1 Becher Magerquark", "1 Becher körniger Frischkäse", "1 Packung Feta light", "1 Packung Mozzarella light", "1 L Milch oder Sojadrink", "1 Packung Eier (6–10 Stk.)"],
-          "Fleisch, Fisch & Veggie": ["2 Lachsfilets (oder Garnelen, 250–300 g)", "ca. 300 g Hähnchenbrust oder Räuchertofu", "ca. 250 g mageres Hackfleisch oder Sojagranulat", "Optional: Putenbrust-Aufschnitt oder Thunfisch"],
-          "Brot & Konserven": ["1 Laib Vollkornbrot", "1 Packung Vollkorn-Wraps", "1 Becher Hummus", "1 Dose weiße Bohnen", "1 Dose Kichererbsen", "1 Packung TK-Edamame", "1 Packung passierte Tomaten (500 g)", "1 Sack Kartoffeln (ca. 1 kg)"]
-        }
-      },
-      "2": {
-        label: "Woche 2",
-        groups: {
-          "Obst & Gemüse": ["Obst für das Wochenende (Beeren, Äpfel, Orangen)", "2 Salatgurken", "2 Zucchini", "1 Aubergine", "2–3 Paprika", "1 Packung Champignons", "1 Packung frischer Spinat (oder TK)", "2–3 Zwiebeln & Knoblauch", "Frische Kräuter (Petersilie, Minze, Dill)", "1 großer Kopfsalat / Blattsalat-Mix"],
-          "Kühlregal & Milchprodukte": ["2 Becher Magerquark (à 500 g)", "1 Becher Naturjoghurt", "1 Packung Eier (6 Stk.)"],
-          "Fleisch, Fisch & Veggie": ["2 Portionen Kabeljau/Seelachs (250–300 g)", "ca. 250–300 g Hähnchenbrust oder Tofu"],
-          "Brot & Konserven": ["1 Laib Vollkornbrot", "1 Dose Kichererbsen", "1 Dose stückige Tomaten"]
-        }
-      },
-      "3": {
-        label: "Woche 3",
-        groups: {
-          "Obst & Gemüse": ["1 Mango (oder TK-Beeren)", "1–2 Pak Choi", "1 Brokkoli", "1 Packung Champignons oder Shiitake", "1 Packung Zuckerschoten", "3–4 Karotten", "1 kleiner Weiß- oder Spitzkohl", "1 Stück frischer Ingwer & Knoblauch", "1–2 Limetten"],
-          "Kühlregal & Milchprodukte": ["2 Becher Skyr oder Magerquark", "1 Packung Eier (6 Stk.)"],
-          "Fleisch, Fisch & Veggie": ["ca. 250–300 g Tofu oder Putenstreifen", "ca. 200 g Garnelen (frisch/TK)", "1 Portion Fleisch, Fisch oder Räuchertofu (Fr)"],
-          "Trockenwaren & Sonstiges": ["1 Packung Glas-, Mie- oder Vollkornnudeln", "1 Beutel TK-Edamame", "Sesam & Kokosraspeln (kleine Packung)"]
-        }
-      },
-      "4": {
-        label: "Woche 4",
-        groups: {
-          "Obst & Gemüse": ["Obst nach Wahl für Snacks/WE", "1 kleiner Hokkaido-Kürbis (600–800 g)", "1 Packung Rucola", "1 Packung Tomaten", "1–2 Zwiebeln", "1 großer gemischter Salat"],
-          "Kühlregal & Milchprodukte": ["1 Becher Naturjoghurt oder Magerquark", "1 Becher Hüttenkäse", "1 Packung Eier (6 Stk.)"],
-          "Fleisch, Fisch & Veggie": ["ca. 250 g mageres Hackfleisch oder Sojagranulat", "Optional: Hähnchenstreifen oder Tofu"],
-          "Brot & Konserven": ["1 Laib Vollkornbrot", "1 Packung Vollkorn-Wraps", "1 Dose Kichererbsen", "1 Dose Kidneybohnen", "1 kleine Dose Mais", "1 Dose stückige Tomaten", "1–2 Dosen Thunfisch (eigener Saft)", "1 kleines Glas Oliven"]
-        }
-      }
+      "Basis": { label: "Basis", groups: { "Trockenwaren": ["Haferflocken", "Chiasamen", "Vollkornpasta", "Naturreis", "Bulgur/Couscous", "Linsen"], "Würze & Öl": ["Olivenöl", "Sesamöl", "Sojasauce", "Essig", "Gewürze & Kräuter"] } },
+      "1": { label: "Woche 1", groups: { "Obst & Gemüse": ["2 Äpfel", "500 g TK-Beeren", "1 Brokkoli", "2 Zucchini", "4 Karotten", "3 Paprika", "2 Gurken", "Spinat & Salatmix", "1 Avocado"], "Kühlregal": ["3× Skyr (500 g)", "1× Magerquark", "Feta & Mozzarella light", "1 L Milch/Soja", "Eier"], "Eiweiß & Vorrat": ["Lachs/Garnelen", "Hähnchen/Tofu", "Vollkornbrot & Wraps", "Hummus", "Bohnen & Kichererbsen", "Edamame", "Kartoffeln"] } },
+      "2": { label: "Woche 2", groups: { "Obst & Gemüse": ["2 Gurken", "2 Zucchini", "1 Aubergine", "3 Paprika", "Champignons", "Spinat", "Kräuter & Salat"], "Kühlregal": ["2× Magerquark", "Naturjoghurt", "Eier"], "Eiweiß & Vorrat": ["Kabeljau/Seelachs", "Hähnchen/Tofu", "Vollkornbrot", "Kichererbsen", "Tomaten"] } },
+      "3": { label: "Woche 3", groups: { "Obst & Gemüse": ["1 Mango", "Pak Choi", "Brokkoli", "Zuckerschoten", "Kohl & Karotten", "Ingwer & Limetten"], "Kühlregal": ["Skyr/Quark", "Eier"], "Eiweiß & Vorrat": ["Tofu/Pute", "Garnelen", "Nudeln", "Edamame", "Sesam & Kokos"] } },
+      "4": { label: "Woche 4", groups: { "Obst & Gemüse": ["Hokkaido-Kürbis", "Rucola", "Tomaten", "Zwiebeln", "Salatmix"], "Kühlregal": ["Joghurt/Quark", "Hüttenkäse", "Eier"], "Eiweiß & Vorrat": ["Hack/Sojagranulat", "Vollkornbrot & Wraps", "Kidneybohnen & Mais", "Thunfisch", "Oliven"] } }
     };
 
-    const STORAGE_KEY = "essensplan_app_v1";
+    const STORAGE_KEY = "essensplan_app_v2";
+    const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Wochenende"];
+
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
       week: 1,
       day: "Montag",
       planWeek: 1,
       shopWeek: "1",
+      filter: "all",
+      dayMode: "normal",
+      portions: 1,
+      hideChecked: false,
+      startDate: new Date().toISOString().slice(0, 10),
+      weekOrder: [1, 2, 3, 4],
       doneMeals: {},
+      customMeals: {},
       water: 0,
       checkedShop: {},
-      customShop: {}
+      customShop: {},
+      carryoverShop: {}
     };
+
+    let activeModalMeal = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getMeal(meal) {
+      const override = state.customMeals[meal.id];
+      return override ? { ...meal, ...override } : meal;
+    }
+
+    function modeFactor() {
+      if (state.dayMode === "training") return 1.2;
+      if (state.dayMode === "pause") return 0.9;
+      return 1.0;
     }
 
     // Tabs
@@ -807,40 +930,94 @@
       });
     });
 
-    // Modal
-    const modal = document.getElementById("recipe-modal");
+    // Modals
+    const recipeModal = document.getElementById("recipe-modal");
+    const editModal = document.getElementById("edit-modal");
+
     function openRecipe(meal) {
-      document.getElementById("modal-title").textContent = meal.title;
-      document.getElementById("modal-meta").innerHTML = `<span class="meal-time">${meal.time} Uhr</span><span>${meal.type}</span><span>${meal.kcal}</span>`;
-      document.getElementById("modal-desc").textContent = meal.recipe;
-      document.getElementById("modal-tips").innerHTML = `<strong>Büro- &amp; Sport-Tipp</strong>An Trainingstagen kannst du die Sättigungsbeilage (Reis, Brot, Kartoffeln, Hafer) leicht erhöhen.`;
-      modal.classList.add("open");
+      activeModalMeal = getMeal(meal);
+      const kcalAdj = Math.round(activeModalMeal.kcal * modeFactor());
+      document.getElementById("modal-title").textContent = activeModalMeal.title;
+      document.getElementById("modal-meta").innerHTML = `<span class="meal-time">${activeModalMeal.time} Uhr</span><span>${activeModalMeal.type}</span><span>ca. ${kcalAdj} kcal</span>`;
+      document.getElementById("modal-desc").textContent = activeModalMeal.recipe;
+      document.getElementById("modal-tips").innerHTML = `<strong>Modus-Hinweis</strong>Aktuell aktiv: ${document.getElementById("day-mode-select").selectedOptions[0].text}.`;
+      recipeModal.classList.add("open");
     }
-    document.getElementById("modal-close-btn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("modal-close-btn").addEventListener("click", () => recipeModal.classList.remove("open"));
+    recipeModal.addEventListener("click", e => { if (e.target === recipeModal) recipeModal.classList.remove("open"); });
+
+    document.getElementById("modal-edit-btn").addEventListener("click", () => {
+      if (!activeModalMeal) return;
+      document.getElementById("edit-title").value = activeModalMeal.title;
+      document.getElementById("edit-time").value = activeModalMeal.time;
+      document.getElementById("edit-kcal").value = activeModalMeal.kcal;
+      document.getElementById("edit-recipe").value = activeModalMeal.recipe;
+      recipeModal.classList.remove("open");
+      editModal.classList.add("open");
+    });
+
+    document.getElementById("edit-cancel-btn").addEventListener("click", () => editModal.classList.remove("open"));
+    document.getElementById("edit-save-btn").addEventListener("click", () => {
+      if (!activeModalMeal) return;
+      state.customMeals[activeModalMeal.id] = {
+        title: document.getElementById("edit-title").value.trim() || activeModalMeal.title,
+        time: document.getElementById("edit-time").value.trim() || activeModalMeal.time,
+        kcal: Number(document.getElementById("edit-kcal").value) || activeModalMeal.kcal,
+        recipe: document.getElementById("edit-recipe").value.trim() || activeModalMeal.recipe
+      };
+      saveState();
+      editModal.classList.remove("open");
+      renderToday();
+      renderPlan();
+      showToast("Rezept gespeichert");
+    });
 
     // Today Selectors
     const weekSel = document.getElementById("today-week-select");
     const daySel = document.getElementById("today-day-select");
-    [1,2,3,4].forEach(w => {
+    [1, 2, 3, 4].forEach(w => {
       const opt = document.createElement("option");
       opt.value = w;
-      opt.textContent = "Woche " + w;
+      opt.textContent = "Slot " + w;
       weekSel.appendChild(opt);
     });
-    const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Wochenende"];
     DAYS.forEach(d => {
       const opt = document.createElement("option");
       opt.value = d;
       opt.textContent = d;
       daySel.appendChild(opt);
     });
+
     weekSel.value = state.week;
     daySel.value = state.day;
+    document.getElementById("day-mode-select").value = state.dayMode;
 
     weekSel.addEventListener("change", () => { state.week = Number(weekSel.value); saveState(); renderToday(); });
     daySel.addEventListener("change", () => { state.day = daySel.value; saveState(); renderToday(); });
+    document.getElementById("day-mode-select").addEventListener("change", e => {
+      state.dayMode = e.target.value;
+      saveState();
+      renderToday();
+    });
 
+    document.getElementById("jump-today-btn").addEventListener("click", () => {
+      const now = new Date();
+      const start = new Date(state.startDate || now);
+      const diffDays = Math.max(0, Math.floor((now - start) / 86400000));
+      const weekIdx = Math.floor(diffDays / 7) % 4;
+      const jsDay = now.getDay();
+      const dayName = jsDay === 0 || jsDay === 6 ? "Wochenende" : DAYS[jsDay - 1];
+      state.week = weekIdx + 1;
+      state.day = dayName;
+      weekSel.value = state.week;
+      daySel.value = state.day;
+      saveState();
+      renderToday();
+      showToast(`Auf ${dayName} (Slot ${state.week}) gesetzt`);
+    });
+
+    // Water
     function renderWater() {
       const row = document.getElementById("water-row");
       row.innerHTML = "";
@@ -849,7 +1026,7 @@
         b.className = "water-btn" + (i <= state.water ? " filled" : "");
         b.textContent = i <= state.water ? "💧" : "○";
         b.addEventListener("click", () => {
-          state.water = (state.water === i) ? i - 1 : i;
+          state.water = state.water === i ? i - 1 : i;
           saveState();
           renderWater();
         });
@@ -859,16 +1036,24 @@
       document.getElementById("water-text").textContent = `${state.water} / 8 Gläser (${liters} L)`;
     }
 
-    function createMealElement(meal) {
+    function matchesFilter(meal) {
+      if (state.filter === "veg") return !!meal.veg;
+      if (state.filter === "fish") return !!meal.fish;
+      if (state.filter === "fast") return !!meal.fast;
+      return true;
+    }
+
+    function createMealElement(rawMeal) {
+      const meal = getMeal(rawMeal);
       const isDone = !!state.doneMeals[meal.id];
+      const kcalAdj = Math.round(meal.kcal * modeFactor());
       const div = document.createElement("div");
       div.className = "meal-item" + (isDone ? " done" : "");
 
       const check = document.createElement("button");
       check.className = "check-btn";
-      check.setAttribute("aria-label", "Als erledigt markieren");
       check.textContent = isDone ? "✓" : "";
-      check.addEventListener("click", (e) => {
+      check.addEventListener("click", e => {
         e.stopPropagation();
         state.doneMeals[meal.id] = !state.doneMeals[meal.id];
         saveState();
@@ -882,63 +1067,140 @@
         <div class="meal-meta">
           <span class="meal-time">${meal.time} Uhr</span>
           <span>${meal.type}</span>
-          <span>${meal.kcal}</span>
+          <span>ca. ${kcalAdj} kcal</span>
+          ${meal.veg ? '<span class="tag">Veggie</span>' : ''}
+          ${meal.fast ? '<span class="tag">&le;15m</span>' : ''}
         </div>
         <p class="meal-title">${meal.title}</p>
       `;
       content.addEventListener("click", () => openRecipe(meal));
 
+      const actions = document.createElement("div");
+      actions.className = "meal-actions";
+      const editBtn = document.createElement("button");
+      editBtn.className = "icon-btn";
+      editBtn.textContent = "✏️";
+      editBtn.title = "Bearbeiten";
+      editBtn.addEventListener("click", e => { e.stopPropagation(); openRecipe(meal); document.getElementById("modal-edit-btn").click(); });
+      actions.appendChild(editBtn);
+
       div.appendChild(check);
       div.appendChild(content);
+      div.appendChild(actions);
       return div;
     }
 
     function renderToday() {
-      const meals = MEAL_PLAN[state.week].days[state.day];
+      const planKey = state.weekOrder[state.week - 1] || 1;
+      const meals = BASE_PLAN[planKey].days[state.day];
       const container = document.getElementById("today-meals");
       container.innerHTML = "";
       let doneCount = 0;
-      meals.forEach(m => {
+      let kcalSum = 0;
+
+      meals.forEach(raw => {
+        const m = getMeal(raw);
         if (state.doneMeals[m.id]) doneCount++;
-        container.appendChild(createMealElement(m));
+        kcalSum += Math.round(m.kcal * modeFactor());
+        container.appendChild(createMealElement(raw));
       });
+
       const pct = Math.round((doneCount / meals.length) * 100);
       document.getElementById("today-progress-bar").style.width = pct + "%";
       document.getElementById("today-progress-text").textContent = `${pct} %`;
       document.getElementById("streak-badge").textContent = `🔥 ${doneCount} / ${meals.length} heute`;
-      document.getElementById("header-subtitle").textContent = `Woche ${state.week} · ${state.day}`;
+      document.getElementById("today-kcal-sum").textContent = `ca. ${kcalSum} kcal`;
+      document.getElementById("header-subtitle").textContent = `Woche ${planKey} · ${state.day}`;
     }
 
     // Plan Tab
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        saveState();
+        renderPlan();
+      });
+    });
+
+    document.getElementById("rotate-weeks-btn").addEventListener("click", () => {
+      state.weekOrder.push(state.weekOrder.shift());
+      saveState();
+      renderPlan();
+      renderToday();
+      showToast("Wochenreihenfolge rotiert");
+    });
+
+    document.getElementById("ai-prompt-btn").addEventListener("click", async () => {
+      const planKey = state.weekOrder[state.planWeek - 1] || 1;
+      const prompt = `Erstelle mir für Woche ${planKey} (Filter: ${state.filter}, Modus: ${state.dayMode}, Portionen: ${state.portions}) 3 gesunde, berufstaugliche High-Protein-Rezepte (je ca. 400–550 kcal, max. 20 Min. Zubereitung) inkl. Einkaufsliste.`;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast("KI-Prompt kopiert!");
+      } catch {
+        showToast("Kopieren nicht erlaubt – Prompt in Konsole/Modal.");
+      }
+    });
+
     function renderPlan() {
       const pills = document.getElementById("plan-week-pills");
       pills.innerHTML = "";
-      [1,2,3,4].forEach(w => {
+      [1, 2, 3, 4].forEach((slot, idx) => {
+        const actualWeek = state.weekOrder[idx];
         const b = document.createElement("button");
-        b.className = "pill" + (state.planWeek === w ? " active" : "");
-        b.textContent = "Woche " + w;
-        b.addEventListener("click", () => { state.planWeek = w; saveState(); renderPlan(); });
+        b.className = "pill" + (state.planWeek === slot ? " active" : "");
+        b.textContent = `Woche ${actualWeek}`;
+        b.addEventListener("click", () => { state.planWeek = slot; saveState(); renderPlan(); });
         pills.appendChild(b);
       });
 
+      const actualWeek = state.weekOrder[state.planWeek - 1] || 1;
+      const weekData = BASE_PLAN[actualWeek];
       const content = document.getElementById("plan-content");
       content.innerHTML = "";
-      const weekData = MEAL_PLAN[state.planWeek];
-      const titleCard = document.createElement("div");
-      titleCard.className = "card";
-      titleCard.innerHTML = `<div class="card-title" style="margin:0;"><span>${weekData.name}</span></div>`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="card-title"><span>${weekData.name}</span></div>`;
 
       DAYS.forEach(day => {
+        const filtered = weekData.days[day].filter(m => matchesFilter(getMeal(m)));
+        if (!filtered.length) return;
         const dh = document.createElement("div");
         dh.className = "day-header";
         dh.textContent = day;
-        titleCard.appendChild(dh);
-        weekData.days[day].forEach(m => titleCard.appendChild(createMealElement(m)));
+        card.appendChild(dh);
+        filtered.forEach(m => card.appendChild(createMealElement(m)));
       });
-      content.appendChild(titleCard);
+      content.appendChild(card);
     }
 
     // Shopping Tab
+    const portionSel = document.getElementById("portion-select");
+    const hideCheckedToggle = document.getElementById("hide-checked-toggle");
+    portionSel.value = state.portions;
+    hideCheckedToggle.checked = state.hideChecked;
+
+    portionSel.addEventListener("change", () => { state.portions = Number(portionSel.value); saveState(); renderShop(); });
+    hideCheckedToggle.addEventListener("change", () => { state.hideChecked = hideCheckedToggle.checked; saveState(); renderShop(); });
+
+    document.getElementById("carryover-btn").addEventListener("click", () => {
+      const nextMap = { "1": "2", "2": "3", "3": "4", "4": "1" };
+      const target = nextMap[state.shopWeek] || "1";
+      const unchecked = [];
+      const groups = SHOPPING_LISTS[state.shopWeek].groups;
+      Object.entries(groups).forEach(([g, items]) => {
+        items.forEach((item, idx) => {
+          const id = `${state.shopWeek}-${g}-${idx}`;
+          if (!state.checkedShop[id]) unchecked.push(item);
+        });
+      });
+      state.carryoverShop[target] = unchecked.slice(0, 6);
+      saveState();
+      showToast(`${state.carryoverShop[target].length} Vorräte in Woche ${target} übernommen`);
+    });
+
     function renderShop() {
       const pills = document.getElementById("shop-week-pills");
       pills.innerHTML = "";
@@ -962,23 +1224,44 @@
         container.appendChild(gt);
         items.forEach((item, idx) => {
           const id = `${state.shopWeek}-${groupName}-${idx}`;
+          const isChecked = !!state.checkedShop[id];
           total++;
-          if (state.checkedShop[id]) checked++;
-          container.appendChild(createShopRow(id, item));
+          if (isChecked) checked++;
+          if (state.hideChecked && isChecked) return;
+          const label = state.portions > 1 ? `${item} (${state.portions}× Port.)` : item;
+          container.appendChild(createShopRow(id, label, isChecked));
         });
       });
 
+      const carry = state.carryoverShop[state.shopWeek] || [];
+      if (carry.length) {
+        const gt = document.createElement("div");
+        gt.className = "shop-group-title";
+        gt.textContent = "Übernommene Vorräte";
+        container.appendChild(gt);
+        carry.forEach((item, idx) => {
+          const id = `${state.shopWeek}-carry-${idx}`;
+          const isChecked = !!state.checkedShop[id];
+          total++;
+          if (isChecked) checked++;
+          if (state.hideChecked && isChecked) return;
+          container.appendChild(createShopRow(id, item, isChecked));
+        });
+      }
+
       const customList = state.customShop[state.shopWeek] || [];
-      if (customList.length > 0) {
+      if (customList.length) {
         const gt = document.createElement("div");
         gt.className = "shop-group-title";
         gt.textContent = "Eigene Einträge";
         container.appendChild(gt);
         customList.forEach((item, idx) => {
           const id = `${state.shopWeek}-custom-${idx}`;
+          const isChecked = !!state.checkedShop[id];
           total++;
-          if (state.checkedShop[id]) checked++;
-          container.appendChild(createShopRow(id, item));
+          if (isChecked) checked++;
+          if (state.hideChecked && isChecked) return;
+          container.appendChild(createShopRow(id, item, isChecked));
         });
       }
 
@@ -987,8 +1270,7 @@
       document.getElementById("shop-progress-text").textContent = `${checked} / ${total} erledigt`;
     }
 
-    function createShopRow(id, label) {
-      const isChecked = !!state.checkedShop[id];
+    function createShopRow(id, label, isChecked) {
       const div = document.createElement("div");
       div.className = "shop-item" + (isChecked ? " checked" : "");
       div.innerHTML = `<div class="check-btn" style="width:22px;height:22px;min-width:22px;font-size:0.8rem;${isChecked ? 'background:var(--primary);border-color:var(--primary);' : ''}">${isChecked ? '✓' : ''}</div><span>${label}</span>`;
@@ -1000,7 +1282,7 @@
       return div;
     }
 
-    document.getElementById("add-shop-form").addEventListener("submit", (e) => {
+    document.getElementById("add-shop-form").addEventListener("submit", e => {
       e.preventDefault();
       const input = document.getElementById("new-shop-item");
       const val = input.value.trim();
@@ -1012,8 +1294,41 @@
       renderShop();
     });
 
+    // Backup & Settings
+    const startDateInput = document.getElementById("start-date-input");
+    startDateInput.value = state.startDate;
+    startDateInput.addEventListener("change", () => { state.startDate = startDateInput.value; saveState(); showToast("Startdatum gespeichert"); });
+
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "essensplan-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup heruntergeladen");
+    });
+
+    document.getElementById("import-json-btn").addEventListener("click", () => {
+      document.getElementById("import-json-file").click();
+    });
+
+    document.getElementById("import-json-file").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const imported = JSON.parse(await file.text());
+        state = { ...state, ...imported };
+        saveState();
+        location.reload();
+      } catch {
+        showToast("Ungültige Backup-Datei");
+      }
+    });
+
     document.getElementById("reset-all-btn").addEventListener("click", () => {
-      if (confirm("Möchtest du wirklich alle abgehakten Mahlzeiten, Wasser-Gläser und Einkaufslisten zurücksetzen?")) {
+      if (confirm("Alle Fortschritte, eigenen Rezepte und Einkaufslisten wirklich löschen?")) {
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
       }
